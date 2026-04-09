@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Our 1st Anniversary</title>
+    <style>
+        body {
+            background-color: #B0E0E6; /* สีฟ้าพาสเทล */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        /* ส่วนของซองจดหมาย */
+        .envelope-wrapper {
+            background-color: #FFC0CB; /* สีชมพู */
+            width: 300px;
+            height: 200px;
+            position: relative;
+            cursor: pointer;
+            transition: 0.5s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* จดหมายที่ซ่อนอยู่ข้างใน */
+        .letter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+            transition: 0.5s;
+            z-index: 0;
+        }
+
+        /* เมื่อกดเปิด (ใช้ Class .open มาคุม) */
+        .envelope-wrapper.open {
+            transform: translateY(50px);
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-120px);
+            z-index: 2;
+            height: auto;
+            min-height: 250px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 { color: #ff69b4; margin-top: 0; }
+        p { color: #555; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" onclick="openLetter()">
+        <div class="letter">
+            <h2>Happy 1st Anniversary!</h2>
+            <p>ถึง... [ชื่อแฟน]</p>
+            <p>เผลอแป๊บเดียวครบ 1 ปีแล้วนะ ขอบคุณที่อยู่ข้างกันเสมอมา รักมากๆ นะครับ ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            document.querySelector('.envelope-wrapper').classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
