@@ -2,74 +2,123 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <title>Our 1st Anniversary</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1st Anniversary Letter</title>
     <style>
+        :root {
+            --pink: #FFC0CB;
+            --dark-pink: #ff99aa;
+            --baby-blue: #B0E0E6;
+            --paper: #ffffff;
+        }
+
         body {
-            background-color: #B0E0E6; /* สีฟ้าพาสเทล */
+            background-color: var(--baby-blue);
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
-            font-family: 'Kanit', sans-serif;
+            overflow: hidden;
+            font-family: 'Tahoma', sans-serif;
         }
 
-        /* ส่วนของซองจดหมาย */
-        .envelope-wrapper {
-            background-color: #FFC0CB; /* สีชมพู */
+        .envelope-container {
+            position: relative;
             width: 300px;
             height: 200px;
-            position: relative;
             cursor: pointer;
-            transition: 0.5s;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
 
-        /* จดหมายที่ซ่อนอยู่ข้างใน */
+        /* ตัวซองจดหมาย */
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: var(--dark-pink);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            z-index: 1;
+        }
+
+        /* ฝาพับจดหมาย */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 3;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid var(--pink);
+            transform-origin: top;
+            transition: transform 0.5s 0.3s;
+        }
+
+        /* ส่วนหน้าของซอง */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            z-index: 2;
+            border-left: 150px solid var(--pink);
+            border-right: 150px solid var(--pink);
+            border-top: 100px solid transparent;
+            border-bottom: 100px solid var(--pink);
+        }
+
+        /* กระดาษข้างใน */
         .letter {
             position: absolute;
-            top: 10px;
-            left: 10px;
-            right: 10px;
-            bottom: 10px;
-            background-color: white;
-            padding: 20px;
-            text-align: center;
+            bottom: 0;
+            left: 10%;
+            width: 80%;
+            height: 80%;
+            background: var(--paper);
+            padding: 15px;
+            box-sizing: border-box;
             transition: 0.5s;
+            z-index: 1;
+            text-align: center;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .letter h2 { font-size: 18px; color: #d63384; margin-bottom: 10px; }
+        .letter p { font-size: 14px; color: #555; }
+
+        /* อนิเมชั่นตอนกดเปิด */
+        .envelope-container.open .envelope::before {
+            transform: rotateX(180deg);
             z-index: 0;
         }
 
-        /* เมื่อกดเปิด (ใช้ Class .open มาคุม) */
-        .envelope-wrapper.open {
-            transform: translateY(50px);
+        .envelope-container.open .letter {
+            transform: translateY(-150px);
+            height: 250px;
+            z-index: 4;
         }
 
-        .envelope-wrapper.open .letter {
-            transform: translateY(-120px);
-            z-index: 2;
-            height: auto;
-            min-height: 250px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        /* ข้อความบอกให้กด */
+        .hint {
+            position: absolute;
+            bottom: -50px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-weight: bold;
         }
-
-        h2 { color: #ff69b4; margin-top: 0; }
-        p { color: #555; line-height: 1.6; }
     </style>
 </head>
 <body>
 
-    <div class="envelope-wrapper" onclick="openLetter()">
+    <div class="envelope-container" onclick="this.classList.toggle('open')">
+        <div class="envelope"></div>
         <div class="letter">
-            <h2>Happy 1st Anniversary!</h2>
-            <p>ถึง... [ชื่อแฟน]</p>
-            <p>เผลอแป๊บเดียวครบ 1 ปีแล้วนะ ขอบคุณที่อยู่ข้างกันเสมอมา รักมากๆ นะครับ ❤️</p>
+            <h2>Happy 1 Year! ❤️</h2>
+            <p>ถึง... คนเก่งของเค้า</p>
+            <p>วันนี้เมื่อปีที่แล้วเราเริ่มเดินทางด้วยกัน ขอบคุณที่น่ารักเสมอมานะ รักที่สุดเลย!</p>
+            <p style="font-size: 12px; margin-top: 20px;">[ใส่รูปคู่ตรงนี้ได้นะ]</p>
         </div>
+        <div class="hint">คลิกที่ซองจดหมายดูสิ ✨</div>
     </div>
 
-    <script>
-        function openLetter() {
-            document.querySelector('.envelope-wrapper').classList.toggle('open');
-        }
-    </script>
 </body>
 </html>
